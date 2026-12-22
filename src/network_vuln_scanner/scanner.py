@@ -16,6 +16,7 @@ from .checks import build_findings
 from .models import HostResult, PortResult, ScanResult
 from .scope import Target
 from .dns_checks import check_domain_posture, check_open_recursion
+from .guidance import enrich_all
 from .services import COMMON_PORTS, HTTP_PORTS, HTTPS_PORTS
 from .smb_probe import probe_smb
 
@@ -216,5 +217,6 @@ def scan_targets(
         result.findings.extend(check_domain_posture(domain, server=dns_server))
         if domain not in result.scope:
             result.scope.append(f"domain:{domain}")
+    enrich_all(result.findings)
     result.findings.sort(key=lambda f: (f.severity.rank, f.host, f.port or 0, f.id))
     return result

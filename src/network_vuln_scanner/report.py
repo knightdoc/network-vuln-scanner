@@ -87,7 +87,11 @@ def render_html(scan: ScanResult) -> str:
               <h3>{_badge(f.severity.value)} {_esc(f.title)}
                   <span class="muted">({_esc(f.id)} · {_esc(location)} · {_esc(f.confidence.value)})</span></h3>
               <p><strong>Evidence:</strong> <span class="mono">{_esc(f.evidence)}</span></p>
+              {f'<p><strong>Why it matters:</strong> {_esc(f.why_it_matters)}</p>' if f.why_it_matters else ''}
               <p><strong>How to fix:</strong> {_esc(f.remediation)}</p>
+              {('<ol>' + ''.join(f'<li class="mono">{_esc(step)}</li>' for step in f.fix_steps) + '</ol>') if f.fix_steps else ''}
+              {f'<p class="muted">Effort: {_esc(f.effort)} · Downtime risk: {_esc(f.downtime_risk)}</p>' if f.effort else ''}
+              {f'<p><strong>Verify the fix:</strong> <span class="mono">{_esc(f.verify)}</span></p>' if f.verify else ''}
             </div>"""
         top = scan.findings[:5]
         priorities = "<ol>" + "".join(

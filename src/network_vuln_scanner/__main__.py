@@ -10,6 +10,7 @@ import sys
 
 from . import __version__
 from .models import ScanResult
+from .recheck import load_report, recheck_finding, select_finding, write_proof
 from .report import write_html_report, write_json_report
 from .scanner import scan_targets
 from .scope import load_scope_file, parse_ports, parse_scope
@@ -85,10 +86,52 @@ def main(argv: list[str] | None = None) -> int:
     scan_parser.add_argument("--report", default="netscan-report.html", help="HTML report path")
     scan_parser.add_argument("--json", default="netscan-report.json", help="JSON report path")
 
+    recheck_parser = sub.add_parser(
+        "recheck", help="re-test one finding from a previous report and record proof"
+    )
+    recheck_parser.add_argument("--report", required=True, help="previous JSON report path")
+    recheck_parser.add_argument("--finding", required=True, help="finding ID, e.g. HTTP-002")
+    recheck_parser.add_argument("--host", default="", help="host/domain of the finding")
+    recheck_parser.add_argument("--port", type=int, default=None, help="port of the finding")
+    recheck_parser.add_argument(
+        "--authorized", action="store_true",
+        help="confirm you own this target or have explicit permission to test it",
+    )
+    recheck_parser.add_argument("--timeout", type=float, default=2.0)
+    recheck_parser.add_argument("--dns-server", default="1.1.1.1")
+    recheck_parser.add_argument(
+        "--proof", default="netscan-proof.json", help="proof JSON output path"
+    )
+
     args = parser.parse_args(argv)
     if args.version:
         print(f"netscan {__version__}")
         return 0
+    if args.command == "recheck":
+        if not args.authorized:
+            print(
+                "Refusing to recheck without --authorized.\n"
+                "Only test targets you own or have explicit written permission to test.",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            report = load_report(args.report)
+            original = select_finding(report, args.finding, args.host, args.port)
+            proof = recheck_finding(
+                original, timeout=args.timeout, dns_server=args.dns_server
+            )
+        except (OSError, ValueError) as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 2
+        write_proof(proof, args.proof)
+        location = proof["host"] + (f":{proof['port']}" if proof["port"] else "")
+        print(f"Recheck {proof['finding_id']} ({proof['title']}) on {location}")
+        print(f"  Before: {proof['before']['evidence']}")
+        print(f"  After:  {proof['after']['evidence']}")
+        print(f"  Verdict: {proof['verdict'].upper().replace('_', ' ')}")
+        print(f"  Proof: {args.proof} (sha256 {proof['proof_hash'][:16]}…)")
+        return 0 if proof["verdict"] == "fixed" else 1
     if args.command != "scan":
         parser.print_help()
         return 0

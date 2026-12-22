@@ -13,15 +13,14 @@
 - [x] Risky service flags (Telnet, FTP, exposed databases/admin panels) + SMBv1 and SMB signing negotiation checks
 - [x] DNS/email posture (SPF, DKIM common selectors, DMARC via `--domain`; open recursion on responding hosts)
 
-## v0.3 — CVE enrichment & scoring
-- [ ] Service/version → CVE mapping via NVD/OSV
-- [ ] Confidence labels and CVSS + exposure prioritization
-- [ ] Executive summary with risk score
+## v0.3 — Close the loop ✅
+- [x] Every finding: why it matters, platform fix steps, effort, downtime risk, verify instruction
+- [x] `netscan recheck` targeted re-test with hashed before/after proof record
 
-## v0.4 — History & remediation
-- [ ] SQLite scan history
-- [ ] Scan-to-scan diffs (new / fixed / regressed)
-- [ ] Remediation status tracking with re-scan verification
+## v0.4 — CVE enrichment, history & drift
+- [ ] Service/version → CVE mapping via NVD/OSV with KEV/EPSS-aware prioritization
+- [ ] SQLite scan history and scan-to-scan diffs (new / fixed / regressed)
+- [ ] Drift alerts and reopened-finding detection; MTTR/SLA metrics
 
 ## v1.0 — Team-ready
 - [ ] Scheduled scans and notifications

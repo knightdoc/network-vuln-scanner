@@ -9,7 +9,7 @@ Network Vulnerability Scanner helps teams test networks they own or are explicit
 
 ## Status
 
-✅ **v0.2 safe-checks pack is working** on Linux (built and tested for Parrot Linux). It scans an authorized scope, collects service/banner/HTTP/TLS/SMB detail, flags risky services and misconfigurations (TLS, HTTP, SMBv1/signing, DNS/email posture), and writes a professional HTML report plus JSON. Later roadmap items are marked *planned*.
+✅ **v0.3 close-the-loop is working** on Linux (built and tested for Parrot Linux). It scans an authorized scope, collects service/banner/HTTP/TLS/SMB detail, flags risky services and misconfigurations (TLS, HTTP, SMBv1/signing, DNS/email posture), explains each finding with platform fix steps, and verifies fixes with `netscan recheck` proof records. Reports are professional HTML plus JSON. Later roadmap items are marked *planned*.
 
 ## Why this project?
 
@@ -57,6 +57,7 @@ Plenty of tools can scan. Fewer produce a report a team can actually act on. Thi
 | [Roadmap](docs/roadmap.md) | Milestones from v0.1 to v1.0 |
 | [Application Roadmap](docs/application-roadmap.md) | CLI-to-desktop-app plan: Linux-first GUI, Windows later |
 | [Differentiation Strategy](docs/differentiation.md) | How this tool elevates beyond similar scanners |
+| [Close the Loop](docs/close-the-loop.md) | Find → explain → fix → recheck → prove workflow |
 | [Safety & Authorized Use](docs/safety-and-authorized-use.md) | Rules of engagement for scanning |
 | [Development](docs/development.md) | Local setup, testing, and lab targets |
 | [Contributing](CONTRIBUTING.md) | How to collaborate on this repo |
@@ -65,8 +66,8 @@ Plenty of tools can scan. Fewer produce a report a team can actually act on. Thi
 
 - **v0.1** ✅ — Inventory scanner: scoped targets, common-port TCP scan, banner grab, JSON + HTML report
 - **v0.2** ✅ — Safe checks pack: TLS, HTTP, SMB, risky services, DNS/email posture (`--domain`)
-- **v0.3** — CVE enrichment and severity scoring
-- **v0.4** — Scan history, diffs, and remediation tracking
+- **v0.3** ✅ — Close-the-loop guidance + `netscan recheck` proof
+- **v0.4** — CVE enrichment, history/diffs, drift alerts
 - **v1.0** — Scheduled scans, authenticated checks, PDF reports, ticketing export
 
 See the full [roadmap](docs/roadmap.md) for details.

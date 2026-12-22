@@ -33,6 +33,12 @@ class Finding:
     port: int | None = None
     references: list[str] = field(default_factory=list)
     status: str = "open"
+    # Close-the-loop guidance (filled by guidance.enrich)
+    why_it_matters: str = ""
+    fix_steps: list[str] = field(default_factory=list)
+    effort: str = ""
+    downtime_risk: str = ""
+    verify: str = ""
 
     def to_dict(self) -> dict:
         data = asdict(self)

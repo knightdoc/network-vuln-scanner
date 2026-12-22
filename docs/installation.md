@@ -50,7 +50,7 @@ from this folder.
 
 ```bash
 netscan --version
-# Expected: netscan 0.2.0
+# Expected: netscan 0.3.0
 
 netscan --help
 ```
