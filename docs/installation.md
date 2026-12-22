@@ -50,7 +50,7 @@ from this folder.
 
 ```bash
 netscan --version
-# Expected: netscan 0.1.0
+# Expected: netscan 0.2.0
 
 netscan --help
 ```
@@ -129,6 +129,16 @@ For fragile/IoT devices, start gentle: `--concurrency 20 --rate 20`.
 
 Treat reports as sensitive: they describe weaknesses in your network.
 `scope.txt` and report files are git-ignored so they are not committed by accident.
+
+### Optional: email posture for a domain you own
+
+```bash
+netscan scan --scope scope.txt --authorized --domain yourdomain.example \
+    --report lab-report.html --json lab-report.json
+```
+
+This adds SPF, DMARC, and DKIM (common selectors) checks for that domain.
+Use `--dns-server` to choose a different resolver (default `1.1.1.1`).
 
 ## 8. Update later
 

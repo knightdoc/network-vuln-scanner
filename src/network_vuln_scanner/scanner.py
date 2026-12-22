@@ -15,7 +15,9 @@ from . import __version__
 from .checks import build_findings
 from .models import HostResult, PortResult, ScanResult
 from .scope import Target
+from .dns_checks import check_domain_posture, check_open_recursion
 from .services import COMMON_PORTS, HTTP_PORTS, HTTPS_PORTS
+from .smb_probe import probe_smb
 
 _BANNER_LIMIT = 1024
 
@@ -42,10 +44,13 @@ def _http_probe(sock: socket.socket, host: str) -> dict:
     head, _, body = text.partition("\r\n\r\n")
     lines = head.splitlines()
     headers = {}
+    cookies = []
     for line in lines[1:]:
         if ":" in line:
             key, _, value = line.partition(":")
             headers[key.strip().lower()] = value.strip()
+            if key.strip().lower() == "set-cookie":
+                cookies.append(value.strip())
     title = ""
     lower = body.lower()
     if "<title>" in lower and "</title>" in lower:
@@ -55,6 +60,8 @@ def _http_probe(sock: socket.socket, host: str) -> dict:
         "server": headers.get("server", ""),
         "title": title,
         "headers": headers,
+        "cookies": cookies,
+        "directory_listing": "index of /" in lower or "<title>directory listing" in lower,
     }
 
 
@@ -116,6 +123,9 @@ def scan_port(ip: str, port: int, timeout: float, hostname: str = "") -> PortRes
             elif port in HTTPS_PORTS:
                 details["tls"] = _tls_probe(ip, port, hostname, timeout)
                 banner = details["tls"].get("cert_subject", "")
+            elif port == 445:
+                details["smb"] = probe_smb(ip, port, timeout)
+                banner = details["smb"].get("dialect", "")
             else:
                 sock.settimeout(min(timeout, 0.6))
                 try:
@@ -148,6 +158,8 @@ def scan_targets(
     timeout: float = 1.0,
     concurrency: int = 100,
     rate: float = 200.0,
+    domains: list[str] | None = None,
+    dns_server: str = "1.1.1.1",
 ) -> ScanResult:
     started_at = datetime.now(timezone.utc)
     hosts: dict[str, HostResult] = {}
@@ -193,4 +205,16 @@ def scan_targets(
         tool_version=__version__,
     )
     result.findings = build_findings(result)
+    # DNS open-recursion check against hosts that responded (UDP/53).
+    for host in host_list:
+        if host.status == "up":
+            finding = check_open_recursion(host.ip, timeout=max(timeout, 1.5))
+            if finding:
+                result.findings.append(finding)
+    # Email posture for domains the user explicitly named.
+    for domain in domains or []:
+        result.findings.extend(check_domain_posture(domain, server=dns_server))
+        if domain not in result.scope:
+            result.scope.append(f"domain:{domain}")
+    result.findings.sort(key=lambda f: (f.severity.rank, f.host, f.port or 0, f.id))
     return result

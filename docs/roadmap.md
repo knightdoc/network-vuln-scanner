@@ -7,11 +7,11 @@
 - [x] JSON findings output + basic HTML report
 - [x] Lab test target with known open services
 
-## v0.2 — Safe checks pack
-- [ ] TLS checks (expiry, self-signed, weak protocols/ciphers)
-- [ ] HTTP security headers and directory listing
-- [ ] Risky service flags (Telnet, FTP, SMBv1, exposed databases/admin panels)
-- [ ] DNS/email posture (SPF, DKIM, DMARC, open recursion)
+## v0.2 — Safe checks pack ✅
+- [x] TLS checks (expiry, not-yet-valid, self-signed, weak protocol/cipher, hostname mismatch)
+- [x] HTTP security headers, directory listing, cookie flags, server version disclosure
+- [x] Risky service flags (Telnet, FTP, exposed databases/admin panels) + SMBv1 and SMB signing negotiation checks
+- [x] DNS/email posture (SPF, DKIM common selectors, DMARC via `--domain`; open recursion on responding hosts)
 
 ## v0.3 — CVE enrichment & scoring
 - [ ] Service/version → CVE mapping via NVD/OSV

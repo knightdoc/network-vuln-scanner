@@ -9,7 +9,7 @@ Network Vulnerability Scanner helps teams test networks they own or are explicit
 
 ## Status
 
-✅ **v0.1 inventory scanner is working** on Linux (built and tested for Parrot Linux). It scans an authorized scope, collects service/banner/HTTP/TLS detail, flags risky services and basic misconfigurations, and writes a professional HTML report plus JSON. Later roadmap items are marked *planned*.
+✅ **v0.2 safe-checks pack is working** on Linux (built and tested for Parrot Linux). It scans an authorized scope, collects service/banner/HTTP/TLS/SMB detail, flags risky services and misconfigurations (TLS, HTTP, SMBv1/signing, DNS/email posture), and writes a professional HTML report plus JSON. Later roadmap items are marked *planned*.
 
 ## Why this project?
 
@@ -62,8 +62,8 @@ Plenty of tools can scan. Fewer produce a report a team can actually act on. Thi
 
 ## Roadmap at a glance
 
-- **v0.1** — Inventory scanner: scoped targets, common-port TCP scan, banner grab, JSON + HTML report
-- **v0.2** — Safe checks pack: TLS, HTTP headers, risky services, DNS/email posture
+- **v0.1** ✅ — Inventory scanner: scoped targets, common-port TCP scan, banner grab, JSON + HTML report
+- **v0.2** ✅ — Safe checks pack: TLS, HTTP, SMB, risky services, DNS/email posture (`--domain`)
 - **v0.3** — CVE enrichment and severity scoring
 - **v0.4** — Scan history, diffs, and remediation tracking
 - **v1.0** — Scheduled scans, authenticated checks, PDF reports, ticketing export

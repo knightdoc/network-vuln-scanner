@@ -74,6 +74,14 @@ def main(argv: list[str] | None = None) -> int:
     scan_parser.add_argument("--concurrency", type=int, default=100, help="parallel connections")
     scan_parser.add_argument("--rate", type=float, default=200.0, help="max new connections per second")
     scan_parser.add_argument("--max-hosts", type=int, default=1024, help="safety cap on expanded scope size")
+    scan_parser.add_argument(
+        "--domain", action="append", default=[],
+        help="domain you own to check SPF/DMARC/DKIM posture for; repeatable",
+    )
+    scan_parser.add_argument(
+        "--dns-server", default="1.1.1.1",
+        help="resolver for domain posture checks (default 1.1.1.1)",
+    )
     scan_parser.add_argument("--report", default="netscan-report.html", help="HTML report path")
     scan_parser.add_argument("--json", default="netscan-report.json", help="JSON report path")
 
@@ -118,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     scan = scan_targets(
         targets, entries, ports,
         timeout=args.timeout, concurrency=args.concurrency, rate=args.rate,
+        domains=args.domain, dns_server=args.dns_server,
     )
     write_html_report(scan, args.report)
     write_json_report(scan, args.json)
