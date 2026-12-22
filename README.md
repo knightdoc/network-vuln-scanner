@@ -49,6 +49,7 @@ Plenty of tools can scan. Fewer produce a report a team can actually act on. Thi
 
 | Document | What it covers |
 | --- | --- |
+| [Installation & First Test](docs/installation.md) | Step-by-step Parrot/Linux setup and first scan |
 | [Project Brief](PROJECT_BRIEF.md) | Vision, scope, and open decisions |
 | [Architecture](docs/architecture.md) | Modules, data flow, and plugin design |
 | [Check Catalog](docs/check-catalog.md) | Every planned check, severity, and evidence |
