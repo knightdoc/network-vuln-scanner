@@ -1,11 +1,11 @@
 # Roadmap
 
-## v0.1 — Inventory scanner
-- [ ] Scope file parsing and validation (authorized targets only)
-- [ ] TCP connect scan of common ports with rate/concurrency limits
-- [ ] Banner grabbing and service identification
-- [ ] JSON findings output + basic HTML report
-- [ ] Lab test target with known open services
+## v0.1 — Inventory scanner ✅
+- [x] Scope file parsing and validation (authorized targets only)
+- [x] TCP connect scan of common ports with rate/concurrency limits
+- [x] Banner grabbing and service identification
+- [x] JSON findings output + basic HTML report
+- [x] Lab test target with known open services
 
 ## v0.2 — Safe checks pack
 - [ ] TLS checks (expiry, self-signed, weak protocols/ciphers)

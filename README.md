@@ -9,7 +9,7 @@ Network Vulnerability Scanner helps teams test networks they own or are explicit
 
 ## Status
 
-🚧 **Early development — concept and MVP design.** The architecture, check catalog, and roadmap are documented; the v0.1 inventory scanner is the first build milestone. Features below marked *planned* are not implemented yet.
+✅ **v0.1 inventory scanner is working** on Linux (built and tested for Parrot Linux). It scans an authorized scope, collects service/banner/HTTP/TLS detail, flags risky services and basic misconfigurations, and writes a professional HTML report plus JSON. Later roadmap items are marked *planned*.
 
 ## Why this project?
 
@@ -68,14 +68,39 @@ Plenty of tools can scan. Fewer produce a report a team can actually act on. Thi
 
 See the full [roadmap](docs/roadmap.md) for details.
 
-## Quick start
-
-Coming with v0.1. The intended interface:
+## Quick start (Parrot Linux / Debian-based Linux)
 
 ```bash
-# Scan only targets listed in an explicit scope file
-netscan scan --scope examples/scope.example.txt --report report.html
+git clone https://github.com/knightdoc/network-vuln-scanner.git
+cd network-vuln-scanner
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+netscan --version
 ```
+
+Create a scope file listing **only** targets you own or are explicitly authorized to test:
+
+```text
+# scope.txt
+192.168.1.0/24
+lab-server.local
+```
+
+Then scan and generate reports:
+
+```bash
+netscan scan --scope scope.txt --authorized \
+    --report report.html --json report.json
+```
+
+Useful options: `--ports common` (default), `--ports 22,80,443`, `--ports 1-1024`,
+`--timeout`, `--concurrency`, and `--rate` to control scan speed/gentleness.
+The tool refuses to scan without `--authorized`, and caps scope size by default.
+
+Open `report.html` for the full report: executive summary, findings by severity
+with evidence and fix steps, detailed host/port inventory, and scope/methodology.
+A sample generated against a local lab target is in
+[`examples/sample-report.html`](examples/sample-report.html).
 
 ## Contributing
 

@@ -1,0 +1,96 @@
+{
+  "tool": "network-vuln-scanner",
+  "tool_version": "0.1.0",
+  "started_at": "2026-12-22T02:39:14.842650+00:00",
+  "finished_at": "2026-12-22T02:39:15.462509+00:00",
+  "scope": [
+    "127.0.0.1"
+  ],
+  "ports_scanned": [
+    22,
+    80,
+    443,
+    18080
+  ],
+  "summary": {
+    "hosts_in_scope": 1,
+    "hosts_responding": 1,
+    "open_ports": 1,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "info": 0
+    },
+    "findings_total": 1
+  },
+  "hosts": [
+    {
+      "target": "127.0.0.1",
+      "ip": "127.0.0.1",
+      "hostname": "localhost",
+      "status": "up",
+      "ports": [
+        {
+          "port": 22,
+          "state": "closed",
+          "service": "ssh",
+          "banner": "",
+          "latency_ms": 0.4,
+          "details": {}
+        },
+        {
+          "port": 80,
+          "state": "closed",
+          "service": "http",
+          "banner": "",
+          "latency_ms": 0.2,
+          "details": {}
+        },
+        {
+          "port": 443,
+          "state": "closed",
+          "service": "https",
+          "banner": "",
+          "latency_ms": 0.1,
+          "details": {}
+        },
+        {
+          "port": 18080,
+          "state": "open",
+          "service": "unknown",
+          "banner": "SimpleHTTP/0.6 Python/3.12.3",
+          "latency_ms": 0.2,
+          "details": {
+            "http": {
+              "status_line": "HTTP/1.0 200 OK",
+              "server": "SimpleHTTP/0.6 Python/3.12.3",
+              "title": "Directory listing for /",
+              "headers": {
+                "server": "SimpleHTTP/0.6 Python/3.12.3",
+                "date": "Tue, 22 Dec 2026 02:39:15 GMT",
+                "content-type": "text/html; charset=utf-8",
+                "content-length": "840"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "HTTP-001",
+      "title": "Missing HTTP security headers",
+      "severity": "low",
+      "confidence": "confirmed",
+      "host": "127.0.0.1",
+      "evidence": "HTTP/1.0 200 OK missing: X-Content-Type-Options, X-Frame-Options / frame-ancestors, Content-Security-Policy",
+      "remediation": "Add the missing security headers in the web server or application configuration.",
+      "port": 18080,
+      "references": [],
+      "status": "open"
+    }
+  ]
+}
