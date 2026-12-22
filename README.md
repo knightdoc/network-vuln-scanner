@@ -56,6 +56,7 @@ Plenty of tools can scan. Fewer produce a report a team can actually act on. Thi
 | [Reporting](docs/reporting.md) | Report structure and finding format |
 | [Roadmap](docs/roadmap.md) | Milestones from v0.1 to v1.0 |
 | [Application Roadmap](docs/application-roadmap.md) | CLI-to-desktop-app plan: Linux-first GUI, Windows later |
+| [Differentiation Strategy](docs/differentiation.md) | How this tool elevates beyond similar scanners |
 | [Safety & Authorized Use](docs/safety-and-authorized-use.md) | Rules of engagement for scanning |
 | [Development](docs/development.md) | Local setup, testing, and lab targets |
 | [Contributing](CONTRIBUTING.md) | How to collaborate on this repo |
