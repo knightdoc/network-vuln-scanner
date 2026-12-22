@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Scan data is sensitive — never commit it
+reports/
+*.db
+scope.txt
+targets.txt
+.env

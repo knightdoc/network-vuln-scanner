@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-vuln-scanner"
+version = "0.0.1"
+description = "Safe, report-first network vulnerability scanner for authorized testing"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+netscan = "network_vuln_scanner.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

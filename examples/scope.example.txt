@@ -1,0 +1,5 @@
+# Example scope file — list ONLY targets you own or are explicitly
+# authorized to test, one per line. Copy to scope.txt (git-ignored)
+# and edit for your lab.
+192.168.1.0/24
+# lab-server.local
