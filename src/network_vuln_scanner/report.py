@@ -58,6 +58,56 @@ def _badge(severity: str) -> str:
     return f'<span class="badge" style="background:{color}">{_esc(severity)}</span>'
 
 
+
+def _changes_html(scan: ScanResult) -> str:
+    changes = scan.changes
+    if not changes:
+        return ""
+    def items(entries, label):
+        if not entries:
+            return ""
+        rows = "".join(
+            f"<li>{_badge(e.get('severity') or 'info')} <strong>{_esc(e.get('title', ''))}</strong> "
+            f"<span class='mono'>{_esc(e.get('host', ''))}"
+            f"{':' + str(e['port']) if e.get('port') else ''}</span>"
+            f"{' · open ' + str(e['age_days']) + ' day(s)' if e.get('age_days') is not None else ''}</li>"
+            for e in entries
+        )
+        return f"<h3>{label} ({len(entries)})</h3><ul>{rows}</ul>"
+    drift = changes.get("drift", {})
+    drift_bits = []
+    if drift.get("new_hosts"):
+        drift_bits.append("New host(s): " + ", ".join(drift["new_hosts"]))
+    if drift.get("hosts_gone_quiet"):
+        drift_bits.append("Host(s) gone quiet: " + ", ".join(drift["hosts_gone_quiet"]))
+    if drift.get("new_open_ports"):
+        drift_bits.append("New open port(s): " + ", ".join(
+            f"{d['host']}:{d['port']}/{d.get('service', '')}" for d in drift["new_open_ports"]))
+    if drift.get("closed_ports"):
+        drift_bits.append("Closed port(s): " + ", ".join(
+            f"{d['host']}:{d['port']}" for d in drift["closed_ports"]))
+    if drift.get("banner_changes"):
+        drift_bits.append("Banner change(s): " + ", ".join(
+            f"{d['host']}:{d['port']}" for d in drift["banner_changes"]))
+    drift_html = ""
+    if drift_bits:
+        drift_html = "<h3>Network drift</h3><ul>" + "".join(
+            f"<li class='mono'>{_esc(bit)}</li>" for bit in drift_bits) + "</ul>"
+    body = (
+        items(changes.get("new", []), "New findings")
+        + items(changes.get("regressed", []), "Regressed findings (were fixed, back again)")
+        + items(changes.get("fixed", []), "Fixed since last scan")
+        + items(changes.get("persistent", []), "Still open")
+        + drift_html
+    )
+    if not body:
+        body = "<p>Nothing changed since the previous saved scan.</p>"
+    return (
+        "<section><h2>What Changed Since Last Scan</h2>"
+        f"<p class='muted'>Compared with scan #{_esc(changes.get('from_scan'))} "
+        f"({_esc(changes.get('from_started_at', ''))}).</p>{body}</section>"
+    )
+
 def render_html(scan: ScanResult) -> str:
     summary = scan.summary()
     counts = summary["findings_by_severity"]
@@ -159,6 +209,8 @@ def render_html(scan: ScanResult) -> str:
   <h3>Fix these first</h3>
   {priorities}
 </section>
+
+{_changes_html(scan)}
 
 <section><h2>Findings</h2>{findings_html}</section>
 

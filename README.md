@@ -9,7 +9,7 @@ Network Vulnerability Scanner helps teams test networks they own or are explicit
 
 ## Status
 
-✅ **v0.3 close-the-loop is working** on Linux (built and tested for Parrot Linux). It scans an authorized scope, collects service/banner/HTTP/TLS/SMB detail, flags risky services and misconfigurations (TLS, HTTP, SMBv1/signing, DNS/email posture), explains each finding with platform fix steps, and verifies fixes with `netscan recheck` proof records. Reports are professional HTML plus JSON. Later roadmap items are marked *planned*.
+✅ **v0.4 history + drift is working** on Linux (built and tested for Parrot Linux). It scans an authorized scope, collects service/banner/HTTP/TLS/SMB detail, flags risky services and misconfigurations (TLS, HTTP, SMBv1/signing, DNS/email posture), explains each finding with platform fix steps, verifies fixes with `netscan recheck` proof records, and tracks change over time with opt-in local scan history (`--save-history`, `netscan history`, `netscan diff`: new/fixed/regressed/persistent findings plus network drift). Reports are professional HTML plus JSON. Later roadmap items are marked *planned*.
 
 ## Why this project?
 
@@ -67,7 +67,8 @@ Plenty of tools can scan. Fewer produce a report a team can actually act on. Thi
 - **v0.1** ✅ — Inventory scanner: scoped targets, common-port TCP scan, banner grab, JSON + HTML report
 - **v0.2** ✅ — Safe checks pack: TLS, HTTP, SMB, risky services, DNS/email posture (`--domain`)
 - **v0.3** ✅ — Close-the-loop guidance + `netscan recheck` proof
-- **v0.4** — CVE enrichment, history/diffs, drift alerts
+- **v0.4** ✅ — History + drift: SQLite scan store, diffs, regression detection
+- **v0.5** — CVE enrichment with real-risk priority, desktop GUI
 - **v1.0** — Scheduled scans, authenticated checks, PDF reports, ticketing export
 
 See the full [roadmap](docs/roadmap.md) for details.

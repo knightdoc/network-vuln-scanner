@@ -91,6 +91,7 @@ class ScanResult:
     hosts: list[HostResult] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
     tool_version: str = ""
+    changes: dict | None = None  # diff vs previous saved scan (v0.4)
 
     def summary(self) -> dict:
         counts = {s.value: 0 for s in Severity}
@@ -115,4 +116,5 @@ class ScanResult:
             "summary": self.summary(),
             "hosts": [h.to_dict() for h in self.hosts],
             "findings": [f.to_dict() for f in self.findings],
+            "changes": self.changes,
         }

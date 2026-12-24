@@ -50,7 +50,7 @@ from this folder.
 
 ```bash
 netscan --version
-# Expected: netscan 0.3.0
+# Expected: netscan 0.4.0
 
 netscan --help
 ```
@@ -139,6 +139,23 @@ netscan scan --scope scope.txt --authorized --domain yourdomain.example \
 
 This adds SPF, DMARC, and DKIM (common selectors) checks for that domain.
 Use `--dns-server` to choose a different resolver (default `1.1.1.1`).
+
+### Optional: track change over time (history + drift)
+
+Add `--save-history` to store the scan in a local SQLite database
+(`~/.local/share/netscan/history.db`, override with `--db`). Nothing is
+stored unless you pass the flag, and the database never leaves your machine.
+
+```bash
+netscan scan --scope scope.txt --authorized --save-history \
+    --report lab-report.html --json lab-report.json
+netscan history          # list saved scans
+netscan diff             # latest vs previous: new/fixed/regressed + drift
+netscan diff --from 1 --to 3
+```
+
+The HTML report gains a "What changed since last scan" section. Treat the
+history database as sensitive — it maps your network over time.
 
 ## 8. Update later
 

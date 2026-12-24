@@ -17,10 +17,15 @@
 - [x] Every finding: why it matters, platform fix steps, effort, downtime risk, verify instruction
 - [x] `netscan recheck` targeted re-test with hashed before/after proof record
 
-## v0.4 — CVE enrichment, history & drift
+## v0.4 — History & drift ✅
+- [x] Opt-in local SQLite scan history (`--save-history`, `--db`)
+- [x] Stable finding fingerprints; diffs: new / fixed / regressed / persistent with age
+- [x] Drift events: new host, host gone quiet, new/closed ports, banner changes
+- [x] `netscan history` and `netscan diff` commands; "What changed" report section
+
+## v0.5 — CVE enrichment & desktop GUI
 - [ ] Service/version → CVE mapping via NVD/OSV with KEV/EPSS-aware prioritization
-- [ ] SQLite scan history and scan-to-scan diffs (new / fixed / regressed)
-- [ ] Drift alerts and reopened-finding detection; MTTR/SLA metrics
+- [ ] PySide6 desktop GUI (Linux-first): scope builder, profiles, live progress, findings/history browser
 
 ## v1.0 — Team-ready
 - [ ] Scheduled scans and notifications

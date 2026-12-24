@@ -85,7 +85,7 @@ waits for the next full scan cycle to be confirmed — if it is confirmed at all
 
 - ✅ v0.3 — Guidance on every finding (why/fix/effort/downtime/verify) +
   `netscan recheck` with hashed proof records
-- v0.4 — Scan history (SQLite), diffs, drift alerts, reopened-finding
-  detection, MTTR/SLA metrics
+- ✅ v0.4 — Scan history (SQLite), diffs, drift events, regressed-finding
+  detection, persistent-finding age
 - v0.5 — Desktop GUI: fix-it workflow with one-click recheck and proof export
 - v1.0 — Ticketing integrations, scheduled scans, policy packs, CI gates
